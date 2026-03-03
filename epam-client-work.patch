@@ -1,0 +1,23 @@
+--- a/tests/epam-client-work.spec.ts
++++ b/tests/epam-client-work.spec.ts
+@@ -0,0 +1,44 @@
++import { test, expect } from '@playwright/test';
++
++test.describe('EPAM - Client Work navigation', () => {
+
+test('should navigate to EPAM Services -> Explore Our Client Work and see Client Work', async ({ page }) => {
+// Step 1: Navigate to EPAM homepage
+await page.goto('https://www.epam.com/', { waitUntil: 'load' });
+// Step 2: Select "Services" from the header menu
+// Use a role/text based locator to be resilient. Adjust if markup differs.
+const servicesLink = page.getByRole('link', { name: /Services/i });
+await servicesLink.click();
+await page.waitForLoadState('networkidle');
+// Step 3: Click the "Explore Our Client Work" link
+const exploreLink = page.getByText(/Explore Our Client Work/i);
+await exploreLink.click();
+await page.waitForLoadState('networkidle');
+// Step 4: Verify that the "Client Work" text is visible on the page
+await expect(page.getByText(/Client Work/i)).toBeVisible();
+});
++});
